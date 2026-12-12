@@ -9,11 +9,14 @@
   flex-direction: column;
   justify-content: flex-start;
   row-gap: clamp(10px, 3vh, 24px);
-  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(8px, 2vh, 16px));
+  /* padding-top: calc(env(safe-area-inset-top, 0px) + clamp(8px, 2vh, 16px)); */
   /* increases the base spacing below check button */
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 2vh, 24px));
+  /* padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 2vh, 24px)); */
   padding-left: 16px;
   padding-right: 16px;
+  /* 12 12 variant with var makes safe areas not only for iphons, but for androids eather (check) */
+  padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + clamp(8px, 2vh, 16px));
+  padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + clamp(16px, 2vh, 24px));
 }
 
 /* Top element */
@@ -84,7 +87,7 @@
   /* 4 - minimal border, 
         0,8 ideal value, calculated automatically (% of viewport height)
         10 maximum border, spacing will not grow beyond this */
-  margin-bottom: clamp(4px, 0.8vh, 10px); 
+  margin-bottom: clamp(4px, 0.8vh, 10px);
   flex-shrink: 1;
   font-size: clamp(10px, 1.5vh, 12px);
   padding: clamp(2px, 0.5vh, 4px) clamp(8px, 1.5vw, 14px);
@@ -112,7 +115,8 @@
   /* the spacing between the forms -- not adaptive! */
   gap: 8px;
   /* affects card size */
-  padding: clamp(10px, 2vh, 14px) 12px; /* the last 12px are the spacings from he sides */
+  padding: clamp(10px, 2vh, 14px) 12px;
+  /* the last 12px are the spacings from he sides */
   border-radius: 14px;
   background-color: #f8fafc;
   border: 1px solid #f1f5f9;
@@ -135,7 +139,7 @@
   /* next line transfer for the long forms to prevent them to go outside the screen  */
   /* word-break: break-word;  */
   /* hyphens: auto; */
-  min-width: clamp(100px, 32%, 160px); 
+  min-width: clamp(100px, 32%, 160px);
   /* Allow sotls to grow firther if the word is too long */
   /* flex-grow: 1;  */
 }
@@ -273,9 +277,13 @@
   width: 100%;
   max-width: 450px;
   /* padding calculation like in the main container */
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 2vh, 24px));
-  padding-left: 20px;
-  padding-right: 20px;
+  /* padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 2vh, 24px)); */
+  /* 12 12 line in main container */
+  padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + clamp(16px, 2vh, 24px));
+  /* padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + clamp(16px, 2vh, 24px)); */
+  /* 12 12 was 20px and check button was bigger then continue */
+  padding-left: 14px;
+  padding-right: 14px;
   padding-top: clamp(8px, 2vh, 16px);
   gap: clamp(12px, 2.5vh, 20px);
   /* the hight of the slide-up drawer */
@@ -360,7 +368,7 @@
   justify-content: center;
   text-align: center;
   padding: 40px 20px;
-  gap: clamp(12px, 2vh, 18px); 
+  gap: clamp(12px, 2vh, 18px);
 }
 
 /* .end-screen .check-btn + .check-btn {
